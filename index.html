@@ -256,7 +256,7 @@
       <p class="section-subtitle centered-text">Want to play a chess match, collaborate on a project, or say hi?</p>
 
       <div class="contact-box">
-        <form action="mailto:reyanshbansal2903@gmail.com" method="post" enctype="text/plain">
+        <form id="contact-form">
           <div class="form-group">
             <label for="name">Your Name</label>
             <input id="name" type="text" name="name" placeholder="Enter your name" required>
@@ -269,8 +269,9 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary full-width-btn">Send Message to Reyansh</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary full-width-btn">Send Message to Reyansh</button>
         </form>
+        <p id="form-status" class="direct-email"></p>
         <p class="direct-email">
           Or email directly: <strong>reyanshbansal2903@gmail.com</strong>
         </p>
@@ -281,6 +282,45 @@
   <footer>
     &copy; 2026 Reyansh Bansal &bull; Built with HTML &amp; CSS
   </footer>
+
+  <script>
+    const scriptURL = "PASTE_YOUR_WEB_APP_URL_HERE";
+    const form = document.getElementById("contact-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusText = document.getElementById("form-status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusText.textContent = "";
+
+      const payload = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+      };
+
+      try {
+        await fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusText.style.color = "#10b981";
+        statusText.textContent = "Message sent! Thanks for reaching out.";
+        form.reset();
+      } catch (err) {
+        statusText.style.color = "#ef4444";
+        statusText.textContent = "Something went wrong. Please email me directly.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message to Reyansh";
+      }
+    });
+  </script>
 
 </body>
 </html>
