@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="scroll-progress"></div>
 
   <!-- Navigation -->
   <nav class="navbar">
@@ -321,6 +322,41 @@
       }
     });
   </script>
+<script>
+  // Top scroll progress bar
+  const progressBar = document.getElementById("scroll-progress");
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = `${progress}%`;
+  });
+
+  // Scroll-reveal animation for cards and sections
+  const revealTargets = document.querySelectorAll(
+    ".project-card, .skill-card, .lang-box, .yt-banner, .grade-card, .quote-card, .contact-box"
+  );
+
+  revealTargets.forEach((el, index) => {
+    el.classList.add("reveal");
+    // Stagger delay slightly so cards animate in a smooth wave
+    el.style.transitionDelay = `${(index % 3) * 0.08}s`;
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  revealTargets.forEach((el) => observer.observe(el));
+</script>
 
 </body>
 </html>
